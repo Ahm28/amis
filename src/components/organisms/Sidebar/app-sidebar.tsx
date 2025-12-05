@@ -2,7 +2,11 @@
 
 import * as React from "react"
 import {
+  FileCog,
+  IdCard,
   SquareTerminal,
+  UserRoundCog,
+  Users,
 } from "lucide-react"
 
 import {
@@ -139,6 +143,31 @@ const dataNavGroup = [
         name: 'Salesman Sample',
         url: '#',
         icon: SquareTerminal
+      },
+    ]
+  },
+  {
+    nameGroup: 'Setup',
+    items: [
+      {
+        name: 'AMIS Account',
+        url: '/user',
+        icon: IdCard
+      },
+      {
+        name: 'Access Management',
+        url: '#',
+        icon: UserRoundCog
+      },
+      {
+        name: 'Team Setup',
+        url: '#',
+        icon: Users
+      },
+      {
+        name: 'Cost Setup',
+        url: '#',
+        icon: FileCog
       },
     ]
   },

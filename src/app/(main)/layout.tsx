@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "../globals.css";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
-import { AppSidebar } from "@/components/templates/Sidebar/app-sidebar";
+import { AppSidebar } from "@/components/organisms/Sidebar/app-sidebar";
 
 
 const geistSans = Geist({
@@ -32,7 +32,7 @@ export default function RootLayout({
       >
         <SidebarProvider>
           <AppSidebar />
-          <main className="p-4 px-2 w-full">
+          <main className="p-4 px-2 w-full space-y-4">
               <SidebarTrigger />
               {children}
           </main>
