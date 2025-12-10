@@ -44,3 +44,8 @@ export { Prisma }
  * 
  */
 export type User = Prisma.UserModel
+/**
+ * Model Title
+ * 
+ */
+export type Title = Prisma.TitleModel

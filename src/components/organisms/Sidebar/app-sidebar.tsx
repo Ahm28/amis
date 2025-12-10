@@ -156,7 +156,7 @@ const dataNavGroup = [
       },
       {
         name: 'Access Management',
-        url: '#',
+        url: '/access-management',
         icon: UserRoundCog
       },
       {

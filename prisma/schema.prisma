@@ -1,6 +1,6 @@
 generator client {
   provider = "prisma-client"
-  output   = "../node_modules/.prisma/client"
+  output   = "../src/generated/prisma"
 }
 
 datasource db {
@@ -11,7 +11,7 @@ model User {
   id          String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   fullname    String
   englishName String
-  title       String
+  titleId     String? @db.Uuid
   remarks     String?
   country     String
   email       String  @unique
@@ -20,4 +20,11 @@ model User {
   whatsapp    String
   zalo        String?
   wechat      String?
+  title       Title? @relation(fields: [titleId], references: [id])
+}
+model Title {
+  id            String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  title         String
+  desription    String
+  user          User[]
 }

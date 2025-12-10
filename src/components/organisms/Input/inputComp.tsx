@@ -48,7 +48,7 @@ const InputComp = React.forwardRef<HTMLInputElement, InputCompProps<any>>(
                     {
                         invalid && (
                         <label className="label">
-                            <div className="text-xs mt-2 label-text-alt text-[#F04438]">
+                            <div className="text-xs label-text-alt text-[#F04438]">
                             {error?.message}
                             </div>
                         </label>

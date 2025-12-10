@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "../globals.css";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/organisms/Sidebar/app-sidebar";
+import QueryProviders from "@/lib/providers/QueryProviders";
 
 
 const geistSans = Geist({
@@ -30,13 +31,15 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <SidebarProvider>
-          <AppSidebar />
-          <main className="p-4 px-2 w-full space-y-4">
-              <SidebarTrigger />
-              {children}
-          </main>
-        </SidebarProvider>
+        <QueryProviders>
+          <SidebarProvider>
+            <AppSidebar />
+            <main className="p-4 px-2 w-full space-y-4">
+                <SidebarTrigger />
+                {children}
+            </main>
+          </SidebarProvider>
+        </QueryProviders>
       </body>
     </html>
   );

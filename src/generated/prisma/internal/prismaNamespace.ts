@@ -384,7 +384,8 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 
 export const ModelName = {
-  User: 'User'
+  User: 'User',
+  Title: 'Title'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -400,7 +401,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user"
+    modelProps: "user" | "title"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -478,6 +479,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Title: {
+      payload: Prisma.$TitlePayload<ExtArgs>
+      fields: Prisma.TitleFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TitleFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TitlePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TitleFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TitlePayload>
+        }
+        findFirst: {
+          args: Prisma.TitleFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TitlePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TitleFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TitlePayload>
+        }
+        findMany: {
+          args: Prisma.TitleFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TitlePayload>[]
+        }
+        create: {
+          args: Prisma.TitleCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TitlePayload>
+        }
+        createMany: {
+          args: Prisma.TitleCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TitleCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TitlePayload>[]
+        }
+        delete: {
+          args: Prisma.TitleDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TitlePayload>
+        }
+        update: {
+          args: Prisma.TitleUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TitlePayload>
+        }
+        deleteMany: {
+          args: Prisma.TitleDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TitleUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TitleUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TitlePayload>[]
+        }
+        upsert: {
+          args: Prisma.TitleUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TitlePayload>
+        }
+        aggregate: {
+          args: Prisma.TitleAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTitle>
+        }
+        groupBy: {
+          args: Prisma.TitleGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TitleGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TitleCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TitleCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -521,7 +596,7 @@ export const UserScalarFieldEnum = {
   id: 'id',
   fullname: 'fullname',
   englishName: 'englishName',
-  title: 'title',
+  titleId: 'titleId',
   remarks: 'remarks',
   country: 'country',
   email: 'email',
@@ -533,6 +608,15 @@ export const UserScalarFieldEnum = {
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const TitleScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  desription: 'desription'
+} as const
+
+export type TitleScalarFieldEnum = (typeof TitleScalarFieldEnum)[keyof typeof TitleScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -688,6 +772,7 @@ export type PrismaClientOptions = ({
 }
 export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
+  title?: Prisma.TitleOmit
 }
 
 /* Types for Logging */

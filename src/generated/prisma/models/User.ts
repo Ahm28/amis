@@ -28,7 +28,7 @@ export type UserMinAggregateOutputType = {
   id: string | null
   fullname: string | null
   englishName: string | null
-  title: string | null
+  titleId: string | null
   remarks: string | null
   country: string | null
   email: string | null
@@ -43,7 +43,7 @@ export type UserMaxAggregateOutputType = {
   id: string | null
   fullname: string | null
   englishName: string | null
-  title: string | null
+  titleId: string | null
   remarks: string | null
   country: string | null
   email: string | null
@@ -58,7 +58,7 @@ export type UserCountAggregateOutputType = {
   id: number
   fullname: number
   englishName: number
-  title: number
+  titleId: number
   remarks: number
   country: number
   email: number
@@ -75,7 +75,7 @@ export type UserMinAggregateInputType = {
   id?: true
   fullname?: true
   englishName?: true
-  title?: true
+  titleId?: true
   remarks?: true
   country?: true
   email?: true
@@ -90,7 +90,7 @@ export type UserMaxAggregateInputType = {
   id?: true
   fullname?: true
   englishName?: true
-  title?: true
+  titleId?: true
   remarks?: true
   country?: true
   email?: true
@@ -105,7 +105,7 @@ export type UserCountAggregateInputType = {
   id?: true
   fullname?: true
   englishName?: true
-  title?: true
+  titleId?: true
   remarks?: true
   country?: true
   email?: true
@@ -193,7 +193,7 @@ export type UserGroupByOutputType = {
   id: string
   fullname: string
   englishName: string
-  title: string
+  titleId: string | null
   remarks: string | null
   country: string
   email: string
@@ -229,7 +229,7 @@ export type UserWhereInput = {
   id?: Prisma.UuidFilter<"User"> | string
   fullname?: Prisma.StringFilter<"User"> | string
   englishName?: Prisma.StringFilter<"User"> | string
-  title?: Prisma.StringFilter<"User"> | string
+  titleId?: Prisma.UuidNullableFilter<"User"> | string | null
   remarks?: Prisma.StringNullableFilter<"User"> | string | null
   country?: Prisma.StringFilter<"User"> | string
   email?: Prisma.StringFilter<"User"> | string
@@ -238,13 +238,14 @@ export type UserWhereInput = {
   whatsapp?: Prisma.StringFilter<"User"> | string
   zalo?: Prisma.StringNullableFilter<"User"> | string | null
   wechat?: Prisma.StringNullableFilter<"User"> | string | null
+  title?: Prisma.XOR<Prisma.TitleNullableScalarRelationFilter, Prisma.TitleWhereInput> | null
 }
 
 export type UserOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   fullname?: Prisma.SortOrder
   englishName?: Prisma.SortOrder
-  title?: Prisma.SortOrder
+  titleId?: Prisma.SortOrderInput | Prisma.SortOrder
   remarks?: Prisma.SortOrderInput | Prisma.SortOrder
   country?: Prisma.SortOrder
   email?: Prisma.SortOrder
@@ -253,6 +254,7 @@ export type UserOrderByWithRelationInput = {
   whatsapp?: Prisma.SortOrder
   zalo?: Prisma.SortOrderInput | Prisma.SortOrder
   wechat?: Prisma.SortOrderInput | Prisma.SortOrder
+  title?: Prisma.TitleOrderByWithRelationInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -263,7 +265,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   fullname?: Prisma.StringFilter<"User"> | string
   englishName?: Prisma.StringFilter<"User"> | string
-  title?: Prisma.StringFilter<"User"> | string
+  titleId?: Prisma.UuidNullableFilter<"User"> | string | null
   remarks?: Prisma.StringNullableFilter<"User"> | string | null
   country?: Prisma.StringFilter<"User"> | string
   password?: Prisma.StringFilter<"User"> | string
@@ -271,13 +273,14 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   whatsapp?: Prisma.StringFilter<"User"> | string
   zalo?: Prisma.StringNullableFilter<"User"> | string | null
   wechat?: Prisma.StringNullableFilter<"User"> | string | null
+  title?: Prisma.XOR<Prisma.TitleNullableScalarRelationFilter, Prisma.TitleWhereInput> | null
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   fullname?: Prisma.SortOrder
   englishName?: Prisma.SortOrder
-  title?: Prisma.SortOrder
+  titleId?: Prisma.SortOrderInput | Prisma.SortOrder
   remarks?: Prisma.SortOrderInput | Prisma.SortOrder
   country?: Prisma.SortOrder
   email?: Prisma.SortOrder
@@ -298,7 +301,7 @@ export type UserScalarWhereWithAggregatesInput = {
   id?: Prisma.UuidWithAggregatesFilter<"User"> | string
   fullname?: Prisma.StringWithAggregatesFilter<"User"> | string
   englishName?: Prisma.StringWithAggregatesFilter<"User"> | string
-  title?: Prisma.StringWithAggregatesFilter<"User"> | string
+  titleId?: Prisma.UuidNullableWithAggregatesFilter<"User"> | string | null
   remarks?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   country?: Prisma.StringWithAggregatesFilter<"User"> | string
   email?: Prisma.StringWithAggregatesFilter<"User"> | string
@@ -313,7 +316,6 @@ export type UserCreateInput = {
   id?: string
   fullname: string
   englishName: string
-  title: string
   remarks?: string | null
   country: string
   email: string
@@ -322,13 +324,14 @@ export type UserCreateInput = {
   whatsapp: string
   zalo?: string | null
   wechat?: string | null
+  title?: Prisma.TitleCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
   id?: string
   fullname: string
   englishName: string
-  title: string
+  titleId?: string | null
   remarks?: string | null
   country: string
   email: string
@@ -343,7 +346,6 @@ export type UserUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   englishName?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   country?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -352,13 +354,14 @@ export type UserUpdateInput = {
   whatsapp?: Prisma.StringFieldUpdateOperationsInput | string
   zalo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   wechat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.TitleUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   englishName?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
+  titleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   country?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -373,7 +376,7 @@ export type UserCreateManyInput = {
   id?: string
   fullname: string
   englishName: string
-  title: string
+  titleId?: string | null
   remarks?: string | null
   country: string
   email: string
@@ -388,7 +391,6 @@ export type UserUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   englishName?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   country?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -403,7 +405,7 @@ export type UserUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   englishName?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
+  titleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   country?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -418,7 +420,7 @@ export type UserCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   fullname?: Prisma.SortOrder
   englishName?: Prisma.SortOrder
-  title?: Prisma.SortOrder
+  titleId?: Prisma.SortOrder
   remarks?: Prisma.SortOrder
   country?: Prisma.SortOrder
   email?: Prisma.SortOrder
@@ -433,7 +435,7 @@ export type UserMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   fullname?: Prisma.SortOrder
   englishName?: Prisma.SortOrder
-  title?: Prisma.SortOrder
+  titleId?: Prisma.SortOrder
   remarks?: Prisma.SortOrder
   country?: Prisma.SortOrder
   email?: Prisma.SortOrder
@@ -448,7 +450,7 @@ export type UserMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   fullname?: Prisma.SortOrder
   englishName?: Prisma.SortOrder
-  title?: Prisma.SortOrder
+  titleId?: Prisma.SortOrder
   remarks?: Prisma.SortOrder
   country?: Prisma.SortOrder
   email?: Prisma.SortOrder
@@ -459,6 +461,16 @@ export type UserMinOrderByAggregateInput = {
   wechat?: Prisma.SortOrder
 }
 
+export type UserListRelationFilter = {
+  every?: Prisma.UserWhereInput
+  some?: Prisma.UserWhereInput
+  none?: Prisma.UserWhereInput
+}
+
+export type UserOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
 export type StringFieldUpdateOperationsInput = {
   set?: string
 }
@@ -467,13 +479,183 @@ export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
 }
 
+export type UserCreateNestedManyWithoutTitleInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTitleInput, Prisma.UserUncheckedCreateWithoutTitleInput> | Prisma.UserCreateWithoutTitleInput[] | Prisma.UserUncheckedCreateWithoutTitleInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTitleInput | Prisma.UserCreateOrConnectWithoutTitleInput[]
+  createMany?: Prisma.UserCreateManyTitleInputEnvelope
+  connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+}
+
+export type UserUncheckedCreateNestedManyWithoutTitleInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTitleInput, Prisma.UserUncheckedCreateWithoutTitleInput> | Prisma.UserCreateWithoutTitleInput[] | Prisma.UserUncheckedCreateWithoutTitleInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTitleInput | Prisma.UserCreateOrConnectWithoutTitleInput[]
+  createMany?: Prisma.UserCreateManyTitleInputEnvelope
+  connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+}
+
+export type UserUpdateManyWithoutTitleNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTitleInput, Prisma.UserUncheckedCreateWithoutTitleInput> | Prisma.UserCreateWithoutTitleInput[] | Prisma.UserUncheckedCreateWithoutTitleInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTitleInput | Prisma.UserCreateOrConnectWithoutTitleInput[]
+  upsert?: Prisma.UserUpsertWithWhereUniqueWithoutTitleInput | Prisma.UserUpsertWithWhereUniqueWithoutTitleInput[]
+  createMany?: Prisma.UserCreateManyTitleInputEnvelope
+  set?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  disconnect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  delete?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  update?: Prisma.UserUpdateWithWhereUniqueWithoutTitleInput | Prisma.UserUpdateWithWhereUniqueWithoutTitleInput[]
+  updateMany?: Prisma.UserUpdateManyWithWhereWithoutTitleInput | Prisma.UserUpdateManyWithWhereWithoutTitleInput[]
+  deleteMany?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
+}
+
+export type UserUncheckedUpdateManyWithoutTitleNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTitleInput, Prisma.UserUncheckedCreateWithoutTitleInput> | Prisma.UserCreateWithoutTitleInput[] | Prisma.UserUncheckedCreateWithoutTitleInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTitleInput | Prisma.UserCreateOrConnectWithoutTitleInput[]
+  upsert?: Prisma.UserUpsertWithWhereUniqueWithoutTitleInput | Prisma.UserUpsertWithWhereUniqueWithoutTitleInput[]
+  createMany?: Prisma.UserCreateManyTitleInputEnvelope
+  set?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  disconnect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  delete?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  update?: Prisma.UserUpdateWithWhereUniqueWithoutTitleInput | Prisma.UserUpdateWithWhereUniqueWithoutTitleInput[]
+  updateMany?: Prisma.UserUpdateManyWithWhereWithoutTitleInput | Prisma.UserUpdateManyWithWhereWithoutTitleInput[]
+  deleteMany?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
+}
+
+export type UserCreateWithoutTitleInput = {
+  id?: string
+  fullname: string
+  englishName: string
+  remarks?: string | null
+  country: string
+  email: string
+  password: string
+  phone: string
+  whatsapp: string
+  zalo?: string | null
+  wechat?: string | null
+}
+
+export type UserUncheckedCreateWithoutTitleInput = {
+  id?: string
+  fullname: string
+  englishName: string
+  remarks?: string | null
+  country: string
+  email: string
+  password: string
+  phone: string
+  whatsapp: string
+  zalo?: string | null
+  wechat?: string | null
+}
+
+export type UserCreateOrConnectWithoutTitleInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTitleInput, Prisma.UserUncheckedCreateWithoutTitleInput>
+}
+
+export type UserCreateManyTitleInputEnvelope = {
+  data: Prisma.UserCreateManyTitleInput | Prisma.UserCreateManyTitleInput[]
+  skipDuplicates?: boolean
+}
+
+export type UserUpsertWithWhereUniqueWithoutTitleInput = {
+  where: Prisma.UserWhereUniqueInput
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTitleInput, Prisma.UserUncheckedUpdateWithoutTitleInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTitleInput, Prisma.UserUncheckedCreateWithoutTitleInput>
+}
+
+export type UserUpdateWithWhereUniqueWithoutTitleInput = {
+  where: Prisma.UserWhereUniqueInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTitleInput, Prisma.UserUncheckedUpdateWithoutTitleInput>
+}
+
+export type UserUpdateManyWithWhereWithoutTitleInput = {
+  where: Prisma.UserScalarWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateManyMutationInput, Prisma.UserUncheckedUpdateManyWithoutTitleInput>
+}
+
+export type UserScalarWhereInput = {
+  AND?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
+  OR?: Prisma.UserScalarWhereInput[]
+  NOT?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
+  id?: Prisma.UuidFilter<"User"> | string
+  fullname?: Prisma.StringFilter<"User"> | string
+  englishName?: Prisma.StringFilter<"User"> | string
+  titleId?: Prisma.UuidNullableFilter<"User"> | string | null
+  remarks?: Prisma.StringNullableFilter<"User"> | string | null
+  country?: Prisma.StringFilter<"User"> | string
+  email?: Prisma.StringFilter<"User"> | string
+  password?: Prisma.StringFilter<"User"> | string
+  phone?: Prisma.StringFilter<"User"> | string
+  whatsapp?: Prisma.StringFilter<"User"> | string
+  zalo?: Prisma.StringNullableFilter<"User"> | string | null
+  wechat?: Prisma.StringNullableFilter<"User"> | string | null
+}
+
+export type UserCreateManyTitleInput = {
+  id?: string
+  fullname: string
+  englishName: string
+  remarks?: string | null
+  country: string
+  email: string
+  password: string
+  phone: string
+  whatsapp: string
+  zalo?: string | null
+  wechat?: string | null
+}
+
+export type UserUpdateWithoutTitleInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullname?: Prisma.StringFieldUpdateOperationsInput | string
+  englishName?: Prisma.StringFieldUpdateOperationsInput | string
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  whatsapp?: Prisma.StringFieldUpdateOperationsInput | string
+  zalo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  wechat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type UserUncheckedUpdateWithoutTitleInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullname?: Prisma.StringFieldUpdateOperationsInput | string
+  englishName?: Prisma.StringFieldUpdateOperationsInput | string
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  whatsapp?: Prisma.StringFieldUpdateOperationsInput | string
+  zalo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  wechat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type UserUncheckedUpdateManyWithoutTitleInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullname?: Prisma.StringFieldUpdateOperationsInput | string
+  englishName?: Prisma.StringFieldUpdateOperationsInput | string
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  whatsapp?: Prisma.StringFieldUpdateOperationsInput | string
+  zalo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  wechat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
 
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   fullname?: boolean
   englishName?: boolean
-  title?: boolean
+  titleId?: boolean
   remarks?: boolean
   country?: boolean
   email?: boolean
@@ -482,13 +664,14 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   whatsapp?: boolean
   zalo?: boolean
   wechat?: boolean
+  title?: boolean | Prisma.User$titleArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   fullname?: boolean
   englishName?: boolean
-  title?: boolean
+  titleId?: boolean
   remarks?: boolean
   country?: boolean
   email?: boolean
@@ -497,13 +680,14 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   whatsapp?: boolean
   zalo?: boolean
   wechat?: boolean
+  title?: boolean | Prisma.User$titleArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   fullname?: boolean
   englishName?: boolean
-  title?: boolean
+  titleId?: boolean
   remarks?: boolean
   country?: boolean
   email?: boolean
@@ -512,13 +696,14 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   whatsapp?: boolean
   zalo?: boolean
   wechat?: boolean
+  title?: boolean | Prisma.User$titleArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectScalar = {
   id?: boolean
   fullname?: boolean
   englishName?: boolean
-  title?: boolean
+  titleId?: boolean
   remarks?: boolean
   country?: boolean
   email?: boolean
@@ -529,16 +714,27 @@ export type UserSelectScalar = {
   wechat?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "fullname" | "englishName" | "title" | "remarks" | "country" | "email" | "password" | "phone" | "whatsapp" | "zalo" | "wechat", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "fullname" | "englishName" | "titleId" | "remarks" | "country" | "email" | "password" | "phone" | "whatsapp" | "zalo" | "wechat", ExtArgs["result"]["user"]>
+export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  title?: boolean | Prisma.User$titleArgs<ExtArgs>
+}
+export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  title?: boolean | Prisma.User$titleArgs<ExtArgs>
+}
+export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  title?: boolean | Prisma.User$titleArgs<ExtArgs>
+}
 
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
-  objects: {}
+  objects: {
+    title: Prisma.$TitlePayload<ExtArgs> | null
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     fullname: string
     englishName: string
-    title: string
+    titleId: string | null
     remarks: string | null
     country: string
     email: string
@@ -941,6 +1137,7 @@ readonly fields: UserFieldRefs;
  */
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  title<T extends Prisma.User$titleArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$titleArgs<ExtArgs>>): Prisma.Prisma__TitleClient<runtime.Types.Result.GetResult<Prisma.$TitlePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -973,7 +1170,7 @@ export interface UserFieldRefs {
   readonly id: Prisma.FieldRef<"User", 'String'>
   readonly fullname: Prisma.FieldRef<"User", 'String'>
   readonly englishName: Prisma.FieldRef<"User", 'String'>
-  readonly title: Prisma.FieldRef<"User", 'String'>
+  readonly titleId: Prisma.FieldRef<"User", 'String'>
   readonly remarks: Prisma.FieldRef<"User", 'String'>
   readonly country: Prisma.FieldRef<"User", 'String'>
   readonly email: Prisma.FieldRef<"User", 'String'>
@@ -999,6 +1196,10 @@ export type UserFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Internal
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * Filter, which User to fetch.
    */
   where: Prisma.UserWhereUniqueInput
@@ -1017,6 +1218,10 @@ export type UserFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensions.I
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * Filter, which User to fetch.
    */
   where: Prisma.UserWhereUniqueInput
@@ -1034,6 +1239,10 @@ export type UserFindFirstArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Omit specific fields from the User
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
   /**
    * Filter, which User to fetch.
    */
@@ -1083,6 +1292,10 @@ export type UserFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions.In
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * Filter, which User to fetch.
    */
   where?: Prisma.UserWhereInput
@@ -1131,6 +1344,10 @@ export type UserFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * Filter, which Users to fetch.
    */
   where?: Prisma.UserWhereInput
@@ -1174,6 +1391,10 @@ export type UserCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * The data needed to create a User.
    */
   data: Prisma.XOR<Prisma.UserCreateInput, Prisma.UserUncheckedCreateInput>
@@ -1207,6 +1428,10 @@ export type UserCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions
    */
   data: Prisma.UserCreateManyInput | Prisma.UserCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1221,6 +1446,10 @@ export type UserUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    * Omit specific fields from the User
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
   /**
    * The data needed to update a User.
    */
@@ -1273,6 +1502,10 @@ export type UserUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many Users to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1287,6 +1520,10 @@ export type UserUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    * Omit specific fields from the User
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
   /**
    * The filter to search for the User to update in case it exists.
    */
@@ -1314,6 +1551,10 @@ export type UserDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * Filter which User to delete.
    */
   where: Prisma.UserWhereUniqueInput
@@ -1334,6 +1575,25 @@ export type UserDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
+ * User.title
+ */
+export type User$titleArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Title
+   */
+  select?: Prisma.TitleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Title
+   */
+  omit?: Prisma.TitleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TitleInclude<ExtArgs> | null
+  where?: Prisma.TitleWhereInput
+}
+
+/**
  * User without action
  */
 export type UserDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1345,4 +1605,8 @@ export type UserDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    * Omit specific fields from the User
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
 }
