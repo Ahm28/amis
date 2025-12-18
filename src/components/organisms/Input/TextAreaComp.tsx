@@ -8,6 +8,7 @@ export function TextAreaComp({
     placeholder = "Pilih...",
     label = "",
     required = false,
+    isViewOnly = false,
     ...props
 }) {
     const { control } = useFormContext()
@@ -22,21 +23,32 @@ export function TextAreaComp({
             }) => (
                 <div className='space-y-2'>
                     <Label>{label}{required && <span className='text-[#F04438]'>*</span>}</Label>
-                    <Textarea 
-                        placeholder={placeholder} 
-                        onChange={(event) => {
-                        const value = event.target.value;
-                        onChange({
-                            ...event,
-                            target: {
-                            ...event.target,
-                            value,
-                            },
-                        });
-                        }}
-                        value={value}
-                        {...props}
-                    />
+
+                    {
+                        isViewOnly ? (
+                            <div className="flex min-h-9 items-center">
+                                <span className="text-sm text-foreground">{value || "-"}</span>
+                            </div>
+                        ) : (
+                            <Textarea 
+                                placeholder={placeholder} 
+                                onChange={(event) => {
+                                const value = event.target.value;
+                                onChange({
+                                    ...event,
+                                    target: {
+                                    ...event.target,
+                                    value,
+                                    },
+                                });
+                                }}
+                                value={value}
+                                {...props}
+                            />
+                        )
+                    }
+
+                    
                     {
                         invalid && (
                         <label className="label">

@@ -2,9 +2,14 @@
 
 import * as React from "react"
 import {
+  Database,
+  Factory,
   FileCog,
+  FileText,
   IdCard,
   SquareTerminal,
+  Truck,
+  User,
   UserRoundCog,
   Users,
 } from "lucide-react"
@@ -143,6 +148,36 @@ const dataNavGroup = [
         name: 'Salesman Sample',
         url: '#',
         icon: SquareTerminal
+      },
+    ]
+  },
+  {
+    nameGroup: 'Databases',
+    items: [
+      {
+        name: 'Factories',
+        url: '/factories',
+        icon: Truck
+      },
+      {
+        name: 'Articles',
+        url: '/access-management',
+        icon: Database
+      },
+      {
+        name: 'Mills',
+        url: '/database/mills',
+        icon: Factory
+      },
+      {
+        name: 'Suppliers',
+        url: '#',
+        icon: FileText
+      },
+      {
+        name: 'Costumers',
+        url: '#',
+        icon: User
       },
     ]
   },

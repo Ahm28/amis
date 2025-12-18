@@ -21,10 +21,37 @@ model User {
   zalo        String?
   wechat      String?
   title       Title? @relation(fields: [titleId], references: [id])
+  mills       Milss[]
 }
 model Title {
   id            String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   title         String
   desription    String
   user          User[]
+}
+
+model Milss {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  warehouse       String
+  millsName       String
+  continent       String
+  officePhone     String
+  address         String
+  abbrevation     String
+  freightCost     String
+  picId           String? @db.Uuid
+  contactPerson   ContactPersonMills[]
+  pic             User? @relation(fields: [picId], references: [id])
+}
+
+model ContactPersonMills {
+  id            String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name          String 
+  email         String 
+  phone         String
+  whatsapp      String 
+  zalo          String?
+  wechat        String?
+  millsId       String? @db.Uuid
+  mills Milss?  @relation(fields: [millsId], references: [id]) 
 }

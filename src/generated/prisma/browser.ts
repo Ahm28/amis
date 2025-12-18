@@ -27,3 +27,13 @@ export type User = Prisma.UserModel
  * 
  */
 export type Title = Prisma.TitleModel
+/**
+ * Model Milss
+ * 
+ */
+export type Milss = Prisma.MilssModel
+/**
+ * Model ContactPersonMills
+ * 
+ */
+export type ContactPersonMills = Prisma.ContactPersonMillsModel
