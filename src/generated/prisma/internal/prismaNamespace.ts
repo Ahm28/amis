@@ -385,7 +385,9 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   User: 'User',
-  Title: 'Title'
+  Title: 'Title',
+  Milss: 'Milss',
+  ContactPersonMills: 'ContactPersonMills'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -401,7 +403,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "title"
+    modelProps: "user" | "title" | "milss" | "contactPersonMills"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -553,6 +555,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Milss: {
+      payload: Prisma.$MilssPayload<ExtArgs>
+      fields: Prisma.MilssFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MilssFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MilssPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MilssFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MilssPayload>
+        }
+        findFirst: {
+          args: Prisma.MilssFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MilssPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MilssFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MilssPayload>
+        }
+        findMany: {
+          args: Prisma.MilssFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MilssPayload>[]
+        }
+        create: {
+          args: Prisma.MilssCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MilssPayload>
+        }
+        createMany: {
+          args: Prisma.MilssCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MilssCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MilssPayload>[]
+        }
+        delete: {
+          args: Prisma.MilssDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MilssPayload>
+        }
+        update: {
+          args: Prisma.MilssUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MilssPayload>
+        }
+        deleteMany: {
+          args: Prisma.MilssDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MilssUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MilssUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MilssPayload>[]
+        }
+        upsert: {
+          args: Prisma.MilssUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MilssPayload>
+        }
+        aggregate: {
+          args: Prisma.MilssAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMilss>
+        }
+        groupBy: {
+          args: Prisma.MilssGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MilssGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MilssCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MilssCountAggregateOutputType> | number
+        }
+      }
+    }
+    ContactPersonMills: {
+      payload: Prisma.$ContactPersonMillsPayload<ExtArgs>
+      fields: Prisma.ContactPersonMillsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ContactPersonMillsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactPersonMillsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ContactPersonMillsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactPersonMillsPayload>
+        }
+        findFirst: {
+          args: Prisma.ContactPersonMillsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactPersonMillsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ContactPersonMillsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactPersonMillsPayload>
+        }
+        findMany: {
+          args: Prisma.ContactPersonMillsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactPersonMillsPayload>[]
+        }
+        create: {
+          args: Prisma.ContactPersonMillsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactPersonMillsPayload>
+        }
+        createMany: {
+          args: Prisma.ContactPersonMillsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ContactPersonMillsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactPersonMillsPayload>[]
+        }
+        delete: {
+          args: Prisma.ContactPersonMillsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactPersonMillsPayload>
+        }
+        update: {
+          args: Prisma.ContactPersonMillsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactPersonMillsPayload>
+        }
+        deleteMany: {
+          args: Prisma.ContactPersonMillsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ContactPersonMillsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ContactPersonMillsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactPersonMillsPayload>[]
+        }
+        upsert: {
+          args: Prisma.ContactPersonMillsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactPersonMillsPayload>
+        }
+        aggregate: {
+          args: Prisma.ContactPersonMillsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateContactPersonMills>
+        }
+        groupBy: {
+          args: Prisma.ContactPersonMillsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ContactPersonMillsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ContactPersonMillsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ContactPersonMillsCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -617,6 +767,35 @@ export const TitleScalarFieldEnum = {
 } as const
 
 export type TitleScalarFieldEnum = (typeof TitleScalarFieldEnum)[keyof typeof TitleScalarFieldEnum]
+
+
+export const MilssScalarFieldEnum = {
+  id: 'id',
+  warehouse: 'warehouse',
+  millsName: 'millsName',
+  continent: 'continent',
+  officePhone: 'officePhone',
+  address: 'address',
+  abbrevation: 'abbrevation',
+  freightCost: 'freightCost',
+  picId: 'picId'
+} as const
+
+export type MilssScalarFieldEnum = (typeof MilssScalarFieldEnum)[keyof typeof MilssScalarFieldEnum]
+
+
+export const ContactPersonMillsScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  email: 'email',
+  phone: 'phone',
+  whatsapp: 'whatsapp',
+  zalo: 'zalo',
+  wechat: 'wechat',
+  millsId: 'millsId'
+} as const
+
+export type ContactPersonMillsScalarFieldEnum = (typeof ContactPersonMillsScalarFieldEnum)[keyof typeof ContactPersonMillsScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -773,6 +952,8 @@ export type PrismaClientOptions = ({
 export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
   title?: Prisma.TitleOmit
+  milss?: Prisma.MilssOmit
+  contactPersonMills?: Prisma.ContactPersonMillsOmit
 }
 
 /* Types for Logging */

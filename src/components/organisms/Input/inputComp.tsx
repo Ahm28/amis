@@ -8,11 +8,12 @@ import { Controller, FieldValues, Path, useFormContext } from 'react-hook-form'
 
 interface InputCompProps<T extends FieldValues> extends React.InputHTMLAttributes<HTMLInputElement> {
     name: Path<T>;
-    label: string
+    label: string;
+    isViewOnly?: boolean
 }
 
 const InputComp = React.forwardRef<HTMLInputElement, InputCompProps<any>>(
-    ({ name, placeholder, className, label, type, required, ...props }, ref) => {
+    ({ name, placeholder, className, label, type, required, isViewOnly, ...props }, ref) => {
         const { control } = useFormContext()
         return (
             <Controller
@@ -24,27 +25,36 @@ const InputComp = React.forwardRef<HTMLInputElement, InputCompProps<any>>(
                 }) => (
                     <div className='space-y-2'>
                         <Label>{label}{required && <span className='text-[#F04438]'>*</span>}</Label>
-                        <Input
-                            type={type}
-                            placeholder={placeholder}
-                            required
-                            ref={ref}
-                            className={cn(
-                                className
-                            )}
-                            value={value}
-                            onChange={(event) => {
-                                const value = event.target.value;
-                                onChange({
-                                  ...event,
-                                  target: {
-                                    ...event.target,
-                                    value,
-                                  },
-                                });
-                              }}
-                            {...props}
-                        />
+
+                        {
+                            isViewOnly ? (
+                                <div className="flex h-9 items-center">
+                                    <span className="text-sm text-foreground">{value || "-"}</span>
+                                </div>
+                            ) : (
+                                <Input
+                                    type={type}
+                                    placeholder={placeholder}
+                                    required
+                                    ref={ref}
+                                    className={cn(
+                                        className
+                                    )}
+                                    value={value}
+                                    onChange={(event) => {
+                                        const value = event.target.value;
+                                        onChange({
+                                        ...event,
+                                        target: {
+                                            ...event.target,
+                                            value,
+                                        },
+                                        });
+                                    }}
+                                    {...props}
+                                />
+                            )
+                        }
                     {
                         invalid && (
                         <label className="label">

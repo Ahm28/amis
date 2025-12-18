@@ -20,7 +20,7 @@ const config: runtime.GetPrismaClientConfig = {
   "clientVersion": "7.1.0",
   "engineVersion": "ab635e6b9d606fa5c8fb8b1a7f909c3c3c1c98ba",
   "activeProvider": "postgresql",
-  "inlineSchema": "generator client {\n  provider = \"prisma-client\"\n  output   = \"../src/generated/prisma\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n}\n\nmodel User {\n  id          String  @id @default(dbgenerated(\"gen_random_uuid()\")) @db.Uuid\n  fullname    String\n  englishName String\n  titleId     String? @db.Uuid\n  remarks     String?\n  country     String\n  email       String  @unique\n  password    String\n  phone       String\n  whatsapp    String\n  zalo        String?\n  wechat      String?\n  title       Title?  @relation(fields: [titleId], references: [id])\n}\n\nmodel Title {\n  id         String @id @default(dbgenerated(\"gen_random_uuid()\")) @db.Uuid\n  title      String\n  desription String\n  user       User[]\n}\n",
+  "inlineSchema": "generator client {\n  provider = \"prisma-client\"\n  output   = \"../src/generated/prisma\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n}\n\nmodel User {\n  id          String  @id @default(dbgenerated(\"gen_random_uuid()\")) @db.Uuid\n  fullname    String\n  englishName String\n  titleId     String? @db.Uuid\n  remarks     String?\n  country     String\n  email       String  @unique\n  password    String\n  phone       String\n  whatsapp    String\n  zalo        String?\n  wechat      String?\n  title       Title?  @relation(fields: [titleId], references: [id])\n  mills       Milss[]\n}\n\nmodel Title {\n  id         String @id @default(dbgenerated(\"gen_random_uuid()\")) @db.Uuid\n  title      String\n  desription String\n  user       User[]\n}\n\nmodel Milss {\n  id            String               @id @default(dbgenerated(\"gen_random_uuid()\")) @db.Uuid\n  warehouse     String\n  millsName     String\n  continent     String\n  officePhone   String\n  address       String\n  abbrevation   String\n  freightCost   String\n  picId         String?              @db.Uuid\n  contactPerson ContactPersonMills[]\n  pic           User?                @relation(fields: [picId], references: [id])\n}\n\nmodel ContactPersonMills {\n  id       String  @id @default(dbgenerated(\"gen_random_uuid()\")) @db.Uuid\n  name     String\n  email    String\n  phone    String\n  whatsapp String\n  zalo     String?\n  wechat   String?\n  millsId  String? @db.Uuid\n  mills    Milss?  @relation(fields: [millsId], references: [id])\n}\n",
   "runtimeDataModel": {
     "models": {},
     "enums": {},
@@ -28,7 +28,7 @@ const config: runtime.GetPrismaClientConfig = {
   }
 }
 
-config.runtimeDataModel = JSON.parse("{\"models\":{\"User\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"fullname\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"englishName\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"titleId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"remarks\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"country\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"email\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"password\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"phone\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"whatsapp\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"zalo\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"wechat\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"title\",\"kind\":\"object\",\"type\":\"Title\",\"relationName\":\"TitleToUser\"}],\"dbName\":null},\"Title\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"title\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"desription\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"user\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"TitleToUser\"}],\"dbName\":null}},\"enums\":{},\"types\":{}}")
+config.runtimeDataModel = JSON.parse("{\"models\":{\"User\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"fullname\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"englishName\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"titleId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"remarks\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"country\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"email\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"password\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"phone\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"whatsapp\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"zalo\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"wechat\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"title\",\"kind\":\"object\",\"type\":\"Title\",\"relationName\":\"TitleToUser\"},{\"name\":\"mills\",\"kind\":\"object\",\"type\":\"Milss\",\"relationName\":\"MilssToUser\"}],\"dbName\":null},\"Title\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"title\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"desription\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"user\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"TitleToUser\"}],\"dbName\":null},\"Milss\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"warehouse\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"millsName\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"continent\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"officePhone\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"address\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"abbrevation\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"freightCost\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"picId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"contactPerson\",\"kind\":\"object\",\"type\":\"ContactPersonMills\",\"relationName\":\"ContactPersonMillsToMilss\"},{\"name\":\"pic\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"MilssToUser\"}],\"dbName\":null},\"ContactPersonMills\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"email\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"phone\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"whatsapp\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"zalo\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"wechat\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"millsId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"mills\",\"kind\":\"object\",\"type\":\"Milss\",\"relationName\":\"ContactPersonMillsToMilss\"}],\"dbName\":null}},\"enums\":{},\"types\":{}}")
 
 async function decodeBase64AsWasm(wasmBase64: string): Promise<WebAssembly.Module> {
   const { Buffer } = await import('node:buffer')
@@ -193,6 +193,26 @@ export interface PrismaClient<
     * ```
     */
   get title(): Prisma.TitleDelegate<ExtArgs, { omit: OmitOpts }>;
+
+  /**
+   * `prisma.milss`: Exposes CRUD operations for the **Milss** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Milsses
+    * const milsses = await prisma.milss.findMany()
+    * ```
+    */
+  get milss(): Prisma.MilssDelegate<ExtArgs, { omit: OmitOpts }>;
+
+  /**
+   * `prisma.contactPersonMills`: Exposes CRUD operations for the **ContactPersonMills** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ContactPersonMills
+    * const contactPersonMills = await prisma.contactPersonMills.findMany()
+    * ```
+    */
+  get contactPersonMills(): Prisma.ContactPersonMillsDelegate<ExtArgs, { omit: OmitOpts }>;
 }
 
 export function getPrismaClientClass(): PrismaClientConstructor {

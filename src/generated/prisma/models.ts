@@ -10,4 +10,6 @@
  */
 export type * from './models/User'
 export type * from './models/Title'
+export type * from './models/Milss'
+export type * from './models/ContactPersonMills'
 export type * from './commonInputTypes'

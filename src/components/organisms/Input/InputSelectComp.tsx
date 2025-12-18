@@ -23,6 +23,7 @@ export function InputSelectComp({
     ],
     label = "",
     required = false,
+    isViewOnly = false,
     ...props
 }) {
     const { control } = useFormContext()
@@ -36,26 +37,35 @@ export function InputSelectComp({
             }) => (
                 <div className='space-y-2'>
                     <Label>{label}{required && <span className='text-[#F04438]'>*</span>}</Label>
-                    <Select onValueChange={onChange} value={value || ""}>
-                        <SelectTrigger className={cn("w-full", className)} {...props}>
-                            <SelectValue placeholder={placeholder} />
-                        </SelectTrigger>
-                        <SelectContent>
-                            {
-                                items && items.length > 0 ? (
-                                    items.map((item, index) => (
-                                        <SelectItem key={index} value={item.value}>
-                                            {item.label}
-                                        </SelectItem>
-                                    ))
-                                ) : (
-                                    <div className="flex w-full justify-center items-center py-2">
-                                        <span className="text-sm text-gray-500">Tidak ada pilihan.</span>
-                                    </div>
-                                )
-                            }
-                        </SelectContent>
-                    </Select>
+
+                    {
+                        isViewOnly ? (
+                            <div className="flex min-h-9 items-center">
+                                <span className="text-sm text-foreground">{value || "-"}</span>
+                            </div>
+                        ) : (
+                            <Select onValueChange={onChange} value={value || ""}>
+                                <SelectTrigger className={cn("w-full", className)} {...props}>
+                                    <SelectValue placeholder={placeholder} />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    {
+                                        items && items.length > 0 ? (
+                                            items.map((item, index) => (
+                                                <SelectItem key={index} value={item.value}>
+                                                    {item.label}
+                                                </SelectItem>
+                                            ))
+                                        ) : (
+                                            <div className="flex w-full justify-center items-center py-2">
+                                                <span className="text-sm text-gray-500">Tidak ada pilihan.</span>
+                                            </div>
+                                        )
+                                    }
+                                </SelectContent>
+                            </Select>
+                        )
+                    }
                 </div>
             )}
         />
